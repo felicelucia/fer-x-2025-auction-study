@@ -49,20 +49,20 @@ class TestOutcome(unittest.TestCase):
         cls.res = rk.clear(rk.load())
 
     def test_merit_order_equals_published_order(self):
-        # [DM] art.7 c.4 p.15 ascending prices; [RO] A.4.5 p.38 tie-break criteria 1)-6)
+        # [DM] art.7 c.4 p.15 ascending prices; [RO] A.4.5 p.39 tie-break criteria 1)-6)
         published = [r["request_code"] for r in sorted((r for r in ROWS if r["table"] == "A"), key=lambda r: int(r["position"]))] + \
                     [r["request_code"] for r in sorted((r for r in ROWS if r["table"] == "C"), key=lambda r: int(r["position"]))]
         self.assertEqual([b.code for b in self.res["order"]], published)
 
     def test_accepted_set_equals_table_A(self):
-        # [DM] art.7 c.4 p.15; [RO] A.4.5 p.39 'massimizzato il valore netto delle transazioni'
+        # [DM] art.7 c.4 p.15; [RO] A.4.5 p.40 'massimizzato il valore netto delle transazioni'
         self.assertEqual({b.code for b in self.res["accepted"]}, {r["request_code"] for r in ROWS if r["table"] == "A"})
 
     def test_last_accepted_price(self):
         self.assertAlmostEqual(self.res["last_price"], 62.67517, places=5)
 
     def test_rule_5pct_not_binding_2025(self):
-        # [DM] art.7 c.3 p.15; [RO] A.4.5 pp.38-39: binding only if MW priced below PE < 1.05 x Q_obj
+        # [DM] art.7 c.3 p.15; [RO] A.4.5 pp.39-40: binding only if MW priced below PE < 1.05 x Q_obj
         self.assertFalse(self.res["rule5_binding"])
         self.assertGreater(self.res["mw_below_PE"], 8 * self.res["rule5_threshold"])
 
