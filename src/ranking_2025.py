@@ -2,7 +2,7 @@
 (DM 30/12/2024 'FER X transitorio', photovoltaic).
 
 Every rule below cites its primary source:
-  [RO]    GSE, Regole operative DM FERX Transitorio (version 3/9/2025), par. A.4.2 (pp. 26-27), A.4.5 (pp. 38-39)
+  [RO]    GSE, Regole operative DM FERX Transitorio (version 3/9/2025), par. A.4.2 (pp. 26-27), A.4.5 (pp. 39-40)
   [BANDO] GSE, Bando PC_FTV_2025_01 (procedura competitiva), p. 2: prices and quotas
 Page numbers are the printed page numbers of the PDFs in sources/rules/.
 """
@@ -27,7 +27,7 @@ class Bid:
 
     @property
     def price(self):
-        # [RO] A.4.5 p.38: "prezzo offerto applicando al Prezzo di Esercizio Superiore la riduzione percentuale offerta"
+        # [RO] A.4.5 p.39: "prezzo offerto applicando al Prezzo di Esercizio Superiore la riduzione percentuale offerta"
         return PES * (1 - self.rebate_pct / 100)
 
 def load(tables=("A", "C")):
@@ -43,7 +43,7 @@ def load(tables=("A", "C")):
     return out
 
 def merit_key(b):
-    # [RO] A.4.5 p.38: ascending price; ties broken by priority criteria 1)-6) in hierarchical order.
+    # [RO] A.4.5 p.39: ascending price; ties broken by priority criteria 1)-6) in hierarchical order.
     # Equal rebate <=> equal price, so we sort on the rebate (descending) to avoid float noise.
     return (-b.rebate_pct, not b.asbestos, not b.rebuild, not b.art20, not b.storage, not b.ppa, b.completed)
 
@@ -55,7 +55,7 @@ def demand_price(q):
     return float("-inf")  # vertical segment D-E: no demand beyond Qmax
 
 def rule_5pct(bids):
-    """[RO] A.4.5 p.38-39: if offers priced below PE do not reach Q_OBJ*1.05, exclude highest-priced
+    """[RO] A.4.5 pp.39-40: if offers priced below PE do not reach Q_OBJ*1.05, exclude highest-priced
     initiatives for 5% of total submitted power (never those priced below PEI).
     Returns (binding: bool, mw_below_PE, threshold_mw, excluded_codes)."""
     below = sum(b.mw for b in bids if b.price < PE)
