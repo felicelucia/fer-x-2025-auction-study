@@ -35,10 +35,15 @@ quota), D 72 (withdrawn). The 706 eligible offers that enter the ranking are A +
 | `completed_at` | Date and time the application was completed (last tie-break criterion) |
 | `kw_nominal` | Nominal capacity, kW |
 | `kw_nominal_cumulated` | Cumulated nominal capacity as printed, kW |
-| `kw_quota_art38` | Capacity counted against the auction quota, kW (column "Quota di potenza ammessa ai sensi dell'art. 3.8"; exact definition to be documented) |
+| `kw_quota_art38` | Capacity for which support is requested and that counts against the auction quota, kW. DM art. 3(8) (PDF p. 12) lets the producer apply for only part of the plant's capacity. In Table A, 219 of 474 admitted offers request less than their nominal capacity (7,698 MW requested vs 8,602 MW nominal); 95% is the most frequent share. |
 | `src_file`, `src_sha256`, `src_page`, `src_line` | Provenance: source PDF, its SHA-256, page and line of the `pdftotext -layout` output |
 
-Flag columns are located by horizontal position in the PDF text layout (see `src/extract_gse_2025.py`).
+Flag columns are located by horizontal position in the PDF text layout (see `src/extract_gse_2025.py`;
+tested with poppler 24.02).
+
+**Priority flags are declared values.** The header of GSE Table A states that for the priority criteria
+the table shows the values declared by the applicant (not values verified by GSE). Any analysis of these
+flags must keep this in mind.
 
 ## `data/processed/pc_ftv_2025_01_offers.csv`
 
@@ -57,15 +62,22 @@ Valle d'Aosta, Veneto; Centre = Lazio, Marche, Toscana, Umbria, Abruzzo (DM Anne
 
 ## Known gaps and caveats
 
-- **Strike prices.** The DM (Annex 1, Table 1) lists 80 / 95 / 65 EUR/MWh for PV; the call PC_FTV_2025_01
-  (p. 2) applies 76.369 / 90.689 / 62.050 EUR/MWh. The data use the call values. The legal step between
-  the two is to be documented.
+- **Strike prices.** The DM (Annex 1, Table 1) lists 80 / 95 / 65 EUR/MWh for PV. DM art. 5(5) (PDF p. 13)
+  requires GSE to update them in each call by the national industrial producer price index (ISTAT), for the
+  average cumulated inflation since the DM entered into force. The call PC_FTV_2025_01 (p. 2) applies this
+  for February–April 2025 and sets 76.369 / 90.689 / 62.050 EUR/MWh (factor about 0.9546 on all three
+  prices). The data use the call values. The ISTAT index values behind the factor are still to be checked.
 - **Not modelled:** the +5 EUR/MWh correction for floating PV (not identifiable from the tables), the
   refurbishment coefficient D (no refurbishment in the data: only new builds and 3 upgrades) and the
   reduction for capital grants (DM Annex 1 §4; not observable).
 - **Excluded and withdrawn requests (B, D)** are not part of the published supply curve; when and why
   they left the procedure is not documented in the tables.
 - **One round only.** Offers are from a single competition, not independent replications.
-- **Personal data.** The tables list applicants as published by GSE. All VAT numbers have 11 digits
-  (companies); a manual check for natural persons is pending before public release.
+- **Personal data.** The tables list applicants as published by GSE. An 11-digit VAT number does not prove
+  a company (sole traders also have one). 86 applicant names carry no legal form; they must be checked
+  against the business register before public release.
+- **Near-duplicates.** 48 groups (107 rows) share applicant, municipality, capacity and rebate with different
+  request codes (probably split lots). 818 rows involve 557 VAT numbers. There is no plant identifier.
+- **Quotas.** The call sets each quota as the minimum between the Directorial Decree value and 90% of the
+  eligible expressions of interest (Bando p. 2); the published values are 600 / 1,000 / 8,000 MW.
 - **Terms of reuse** of GSE documents: to be checked before public release.
