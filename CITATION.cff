@@ -6,7 +6,7 @@ version: 0.1.0
 authors:
   - family-names: Lucia
     given-names: Felice
-    # orcid: "https://orcid.org/0000-0000-0000-0000"  # to be added
+    orcid: "https://orcid.org/0009-0002-6284-5925"
 repository-code: "https://github.com/felicelucia/fer-x-2025-auction-study"
 license:
   - AGPL-3.0-only   # code

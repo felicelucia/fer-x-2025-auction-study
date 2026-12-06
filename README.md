@@ -22,7 +22,7 @@ structural/partial-identification analysis follow in later versions.
 ## Key facts reproduced (primary sources)
 - Prices: offers are % rebates on the upper strike price PES = 90.689 EUR/MWh; strike price PE = 76.369; lower strike PEI = 62.050 (Bando PC_FTV_2025_01, p.2).
 - Demand curve: piecewise linear through (0, PES), (600 MW, PES), (1,000 MW, PE), (8,000 MW, PEI) (DM Annex 2; Operating Rules A.4.2).
-- Merit order: ascending price; ties broken by six hierarchical priority criteria ending with submission time (Operating Rules A.4.5). 457 of the 706 eligible offers sit in 125 tie groups; the published order is reproduced exactly.
+- Merit order: ascending price; ties broken by six hierarchical priority criteria ending with submission time (Operating Rules A.4.5, pp. 39–40). 457 of the 706 eligible offers sit in 125 tie groups; the published order is reproduced exactly.
 - The regional premium (+10 EUR/MWh North, +4 Centre; DM Annex 1 §2) does **not** enter the ranking; it is added to the awarded price.
 - **5% rule** (DM art. 7(3)): it bites only if offers priced below PE fall short of 1.05 × 1,000 MW. In 2025 they totalled 9,068 MW, so the rule was not binding. It cannot serve as a natural experiment for this round.
 
@@ -41,6 +41,12 @@ Code: AGPL-3.0 (`LICENSE`). Derived data: CC BY 4.0 (`data/LICENSE-CC-BY-4.0.txt
 
 ## Limitations
 Single auction round; offers are not independent replications. Company names are reported as published by GSE; no natural persons were identified (manual review pending).
+
+## Author and citation
+Felice Lucia — ORCID [0009-0002-6284-5925](https://orcid.org/0009-0002-6284-5925).
+
+Please cite this work using the metadata in [`CITATION.cff`](CITATION.cff) (GitHub: "Cite this repository").
+A DOI will be assigned through Zenodo at the first public release.
 
 ## AI use statement
 Parts of the data extraction code and tests were drafted with AI assistance (Claude); all outputs are checked against the official documents by the tests above.
