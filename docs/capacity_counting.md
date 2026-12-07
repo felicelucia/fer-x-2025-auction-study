@@ -57,5 +57,5 @@ and contracts measured in energy is well known in the renewable-auction design l
 choose shares or prices under the new rule, it is not a cost saving (observed winners keep the same
 coverage and three contracts are added), and the extra MW are not shown to be additional investment.
 Read as an ex-ante design option (count the capacity that the contract actually covers), not as a
-reduction of awarded quotas. Credit: the result was first suggested by an AI referee (ChatGPT) during
+reduction of awarded quotas. Credit: the result was first suggested by an AI referee during
 the review of v0.2 and verified with the official clearing in this repository.
