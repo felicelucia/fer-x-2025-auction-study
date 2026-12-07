@@ -2,9 +2,12 @@ cff-version: 1.2.0
 message: "If you use this dataset or code, please cite it as below."
 type: software
 title: "FER X 2025: open data and reproducible reconstruction of Italy's first FER X solar auction (PC_FTV_2025_01)"
-version: 0.1.1
+version: 0.2.0
 date-released: 2026-12-07
-doi: 10.5281/zenodo.24928732
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24928732
+    description: "Zenodo archive of release v0.1.1 (the DOI of v0.2.0 is added after archiving)"
 authors:
   - family-names: Lucia
     given-names: Felice
@@ -21,4 +24,7 @@ keywords:
 abstract: >-
   Open, documented data on the first competitive procedure for solar PV under Italy's
   transitional FER X scheme (PC_FTV_2025_01) and an independent, test-verified
-  reconstruction of the official ranking from the legal texts.
+  reconstruction of the official ranking from the legal texts. v0.2 adds a capacity-counting result
+  (counting at most 95% of nominal capacity, the energy the contract covers, admits 477 instead of 474
+  offers with no winner excluded) and SIBR-ABM, a set-identified best-response diagnostic of the bids
+  under declared beliefs and risk preferences.
