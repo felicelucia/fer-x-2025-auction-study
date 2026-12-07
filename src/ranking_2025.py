@@ -48,7 +48,7 @@ def merit_key(b):
     return (-b.rebate_pct, not b.asbestos, not b.rebuild, not b.art20, not b.storage, not b.ppa, b.completed)
 
 def demand_price(q):
-    # [RO] A.4.2 p.26: piecewise-linear curve A(0,PES) B(Qmin,PES) C(Qobj,PE) D(Qmax,PEI) E(Qmax,0)
+    # [RO] A.4.2 p.27: piecewise-linear curve A(0,PES) B(Qmin,PES) C(Qobj,PE) D(Qmax,PEI) E(Qmax,0)
     if q <= Q_MIN: return PES
     if q <= Q_OBJ: return PES + (PE - PES) * (q - Q_MIN) / (Q_OBJ - Q_MIN)
     if q <= Q_MAX: return PE + (PEI - PE) * (q - Q_OBJ) / (Q_MAX - Q_OBJ)
