@@ -1,0 +1,5 @@
+belief_mode,price_shift,participation_unc,tie_convention,compatible,compatible_winners,width_median
+field,4.0,0.2,after,309,77,5.51
+field,4.0,0.2,before,309,77,5.51
+bootstrap,4.0,0.2,after,541,309,6.65
+bootstrap,4.0,0.2,before,541,309,6.61
