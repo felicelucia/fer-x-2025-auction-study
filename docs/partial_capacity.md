@@ -1,7 +1,8 @@
 # Requested capacity share in PC_FTV_2025_01 (descriptive)
 
 Producers may apply for support on only part of a plant's capacity (DM 30/12/2024, art. 3(8), PDF p. 12).
-The share is s = requested capacity / nominal capacity (`kw_quota_art38` / `kw_nominal`).
+The share is s = requested capacity / nominal capacity (`kw_quota_art38` / `kw_nominal`), computed for new
+builds only: for the 3 capacity upgrades (`Potenziamento`) nominal capacity includes the existing plant, so they are excluded (703 eligible offers).
 Reproduce with `python src/partial_capacity.py`.
 
 ## Rules that shape the choice (primary sources in `sources/rules/`)
@@ -22,18 +23,18 @@ shares above 95% add no supported energy for plants above 1 MW.
 
 | Share | Offers | Admitted | Admission rate | Median rebate % | Median nominal MW |
 |---|---|---|---|---|---|
-| 100% | 464 | 255 | 0.55 | 31.63 | 5.13 |
-| 95–100% | 5 | 4 | 0.80 | 32.96 | 8.10 |
-| exactly 95% | 134 | 120 | 0.90 | 37.20 | 5.40 |
-| below 95% | 103 | 95 | 0.92 | 35.74 | 15.20 |
+| 100% (s = 1, tolerance 1e-6) | 464 | 255 | 0.55 | 31.63 | 5.13 |
+| between 95% and 100% (exclusive) | 5 | 4 | 0.80 | 32.96 | 8.10 |
+| 95% (s = 0.95, tolerance 1e-4) | 134 | 120 | 0.90 | 37.20 | 5.40 |
+| below 95% | 101 | 94 | 0.93 | 35.75 | 15.60 |
 
-Below 95%: quartiles of s = 0.70 / 0.815 / 0.90; minimum 0.163.
+Below 95%: quartiles of s = 0.70 / 0.82 / 0.90; minimum 0.43.
 By size, partial shares below 95% rise from 7% of offers under 5 MW to 43% above 50 MW
 (`results/partial_capacity_by_size.csv`).
 
 ## Reading (descriptive only)
 
-- Offers with a share of 95% or below bid deeper rebates and were admitted far more often (0.90–0.92 vs 0.55).
+- Offers with a share of 95% or below bid deeper rebates and were admitted far more often (0.90–0.93 vs 0.55).
 - Shares below 95% are concentrated in large plants.
 - This is **not** a causal effect: share, price and project quality are chosen by the same bidders and are
   confounded with size, location and bidder sophistication. Whether the 95% mass reflects the energy cap of
