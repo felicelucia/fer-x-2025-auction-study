@@ -15,3 +15,8 @@ Result (7 December 2026): merit order of the 706 eligible offers equal to the pu
 62.67517 EUR/MWh; 5% rule not triggered (9,068.446 MW below PE vs 1,050 MW threshold).
 Reading the demand curve after adding the marginal offer, or using nominal instead of requested
 capacity, does **not** reproduce Table A (473 and 425 offers respectively).
+
+Known difference (found in review, 7 December 2026): at a cumulated capacity of exactly 8,000 MW this
+implementation can still admit an offer priced at or below PEI, whereas `src/ranking_2025.py` stops
+("fino a saturazione del contingente", DM art. 7(4)); see `tests/test_capacity_counting.py`. The case does
+not arise in 2025 (7,697.58 MW admitted). The file is kept unchanged as validation evidence.
