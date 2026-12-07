@@ -2,15 +2,14 @@ cff-version: 1.2.0
 message: "If you use this dataset or code, please cite it as below."
 type: software
 title: "FER X 2025: open data and reproducible reconstruction of Italy's first FER X solar auction (PC_FTV_2025_01)"
-version: 0.1.0
+version: 0.1.1
+date-released: 2026-12-07
 authors:
   - family-names: Lucia
     given-names: Felice
     orcid: "https://orcid.org/0009-0002-6284-5925"
 repository-code: "https://github.com/felicelucia/fer-x-2025-auction-study"
-license:
-  - AGPL-3.0-only   # code
-  - CC-BY-4.0       # data (data/), with attribution to GSE as original source
+license: AGPL-3.0-only  # code; data in data/ and results/ are CC-BY-4.0 (see README)
 keywords:
   - renewable energy auctions
   - pay-as-bid
@@ -22,4 +21,3 @@ abstract: >-
   Open, documented data on the first competitive procedure for solar PV under Italy's
   transitional FER X scheme (PC_FTV_2025_01) and an independent, test-verified
   reconstruction of the official ranking from the legal texts.
-# date-released and doi: set at the first public release (Zenodo)
