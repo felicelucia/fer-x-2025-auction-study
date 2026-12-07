@@ -94,7 +94,7 @@ and withdrawn (D) requests are not part of the published supply curve. See "Know
 Felice Lucia — ORCID [0009-0002-6284-5925](https://orcid.org/0009-0002-6284-5925).
 
 Please cite this work using the metadata in [`CITATION.cff`](CITATION.cff) (GitHub: "Cite this repository").
-The Zenodo DOI of each release will be added here.
+Archived on Zenodo: release v0.1.1, DOI [10.5281/zenodo.24928732](https://doi.org/10.5281/zenodo.24928732).
 
 ## AI use statement
 The extraction, reconstruction and test code and the documentation were drafted with AI assistance

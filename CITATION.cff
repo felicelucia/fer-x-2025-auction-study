@@ -4,6 +4,7 @@ type: software
 title: "FER X 2025: open data and reproducible reconstruction of Italy's first FER X solar auction (PC_FTV_2025_01)"
 version: 0.1.1
 date-released: 2026-12-07
+doi: 10.5281/zenodo.24928732
 authors:
   - family-names: Lucia
     given-names: Felice
