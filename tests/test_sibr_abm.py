@@ -95,7 +95,7 @@ class TestUniform(unittest.TestCase):
         self.assertAlmostEqual(sim["c"][1][0], s.legal_price(60.0))
 
     def test_focal_old_offer_is_not_a_price_setter(self):
-        """Review counterexample (round 3, ChatGPT): rival 1,050 MW at ~50, focal 100 MW currently at ~70 deviates
+        """Review counterexample (round 3): rival 1,050 MW at ~50, focal 100 MW currently at ~70 deviates
         to ~60. After removing the focal's old offer both win and the uniform price is ~60, not 70."""
         prices = [s.legal_price(50.0), s.legal_price(70.0)]
         mws = [1050.0, 100.0]
