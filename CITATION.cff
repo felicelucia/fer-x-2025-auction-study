@@ -4,10 +4,17 @@ type: software
 title: "FER X 2025: open data and reproducible reconstruction of Italy's first FER X solar auction (PC_FTV_2025_01)"
 version: 0.2.0
 date-released: 2026-12-07
+doi: 10.5281/zenodo.24939188
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.24928731
+    description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: 10.5281/zenodo.24939188
+    description: "Zenodo archive of release v0.2.0"
+  - type: doi
     value: 10.5281/zenodo.24928732
-    description: "Zenodo archive of release v0.1.1 (the DOI of v0.2.0 is added after archiving)"
+    description: "Zenodo archive of release v0.1.1"
 authors:
   - family-names: Lucia
     given-names: Felice
