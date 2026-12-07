@@ -6,7 +6,7 @@ rationalisability diagnostic (`docs/sibr_abm_v0_2.md`, `src/sibr_abm.py`, `src/r
 `python src/run_sibr_abm.py --quick` now writes to `results/quick/` and never overwrites the released tables.
 
 ### Corrections after external review
-Reviews by ChatGPT (6 Pro, two independent sessions), Gemini and DeepSeek, verified by the author:
+Independent AI reviews (several systems and sessions), verified by the author:
 1. tolerance in utility units (not comparable across risk levels) → certainty-equivalent ε;
 2. empty sets replaced by observed prices in counterfactuals → explicit contamination model and regret;
 3. truthful bids called a uniform-price outcome → best response with endogenous payment;
@@ -18,7 +18,7 @@ Reviews by ChatGPT (6 Pro, two independent sessions), Gemini and DeepSeek, verif
    average paid reported separately;
 8. 400 Monte Carlo draws → 2,000 draws and seed-variability tables.
 
-Second and third review rounds (same day; ChatGPT 6 Pro, DeepSeek, GLM) and further fixes: rival sampling dropped one offer and kept the focal offer
+Second and third review rounds (same day) and further fixes: rival sampling dropped one offer and kept the focal offer
 among its own rivals → exact leave-self-out simulation; a best response could prefer a loss to losing → losing
 option added; uniform settlement ignored the displacement caused by the entrant (counterexample with a
 16 EUR/MWh error) → entrant-inclusive settlement, risk-neutral only; prices off the legal lattice → single
@@ -30,7 +30,7 @@ largely mechanical under deterministic beliefs (hindsight regret).
 Rejected after checking: a claimed comprehension-variable bug (not a bug in Python), a claimed
 non-monotone P (monotone by construction), and the claim that ρ is ignored (θ is defined net of ρ).
 
-Final independent review (Claude, model Fable, separate session): no error found in the mathematics or the code; fixes to
+Final independent review (separate AI session): no error found in the mathematics or the code; fixes to
 citations, README wording and the `--quick` output folder applied.
 
 ## v0.1.1

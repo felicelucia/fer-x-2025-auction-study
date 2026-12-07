@@ -134,10 +134,10 @@ Archived on Zenodo. Release v0.2.0: DOI [10.5281/zenodo.24939188](https://doi.or
 
 ## AI use statement
 The extraction, reconstruction and test code and the documentation were drafted with AI assistance
-(Claude, Anthropic) under the author's direction; the second, blind implementation was produced by a
+under the author's direction; the second, blind implementation was produced by a
 separate AI agent that had access only to the legal texts and the GSE PDFs. Draft documents were
-reviewed by other AI systems (ChatGPT, Gemini, DeepSeek); the capacity-counting result was first
-suggested by ChatGPT during that review and verified here with the official clearing. All numbers are produced by the code
+critically reviewed by other AI systems; the capacity-counting result was first
+suggested during that review and verified here with the official clearing. All numbers are produced by the code
 from the official documents. The tests check the ranking-relevant fields and the outcome; other extracted
 fields (e.g. location, priority flags, timestamps) were spot-checked against the PDFs but are not all tested
 individually. The author is responsible for the content.
