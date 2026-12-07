@@ -2,7 +2,7 @@
 
 Producers may apply for support on only part of a plant's capacity (DM 30/12/2024, art. 3(8), PDF p. 12).
 The share is s = requested capacity / nominal capacity (`kw_quota_art38` / `kw_nominal`), computed for new
-builds only: for the 3 capacity upgrades (`Potenziamento`) nominal capacity includes the existing plant, so they are excluded (703 eligible offers).
+builds only: for capacity upgrades (`Potenziamento`: 3 requests, 2 of them eligible) nominal capacity includes the existing plant, so they are excluded (704 eligible new-build offers).
 Reproduce with `python src/partial_capacity.py`.
 
 ## Rules that shape the choice (primary sources in `sources/rules/`)

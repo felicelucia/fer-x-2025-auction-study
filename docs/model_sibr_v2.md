@@ -1,7 +1,8 @@
 # SIBR-ABM v2 — model specification (draft, not implemented)
 
 Set-Identified Best-Response agent-based model for the FER X 2025 solar auction (PC_FTV_2025_01).
-Status: specification for review. Nothing here is estimated yet. Labels: [RULE] = primary source,
+Status: specification for review (longer-term plan). The subset implemented in v0.2 — with the corrections
+found in review — is documented in `docs/sibr_abm_v0_2.md`. Nothing here is estimated yet. Labels: [RULE] = primary source,
 [ASSUMPTION] = maintained hypothesis to be tested.
 
 ## 1. Players, timing, information
