@@ -1,5 +1,6 @@
 """Descriptive statistics on the requested capacity share (DM 30/12/2024 art. 3(8)).
-Share s = kw_quota_art38 / kw_nominal. Output: results/partial_capacity_by_share.csv and
+Share s = kw_quota_art38 / kw_nominal, computed for new builds only: for capacity upgrades
+('Potenziamento', 3 rows) the nominal capacity includes the existing plant, so s is not comparable. Output: results/partial_capacity_by_share.csv and
 results/partial_capacity_by_size.csv. Descriptive only: no causal interpretation."""
 import csv, statistics as st
 from collections import Counter
@@ -15,7 +16,8 @@ def share_class(s):
     return "95-100%" if s > 0.95 else "<95%"
 
 def main():
-    rows = list(csv.DictReader(RAW.open(encoding="utf-8")))
+    rows = [r for r in csv.DictReader(RAW.open(encoding="utf-8"))
+            if r["intervention"] == "Nuova Costruzione"]  # exclude the 3 capacity upgrades
     for r in rows:
         r["s"] = float(r["kw_quota_art38"]) / float(r["kw_nominal"])
         r["cls"] = share_class(r["s"])
